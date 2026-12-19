@@ -1,0 +1,24 @@
+/* Banner dei cookie (consenso GA4) */
+.consenso{ position:fixed; left:var(--w-gut,24px); bottom:var(--w-gut,24px); z-index:60; max-width:440px;
+  background:var(--ag-paper); color:var(--ag-ink); border:1px solid var(--ag-border); padding:var(--ag-space-6) var(--ag-space-6) var(--ag-space-5);
+  box-shadow:0 12px 40px rgb(0 0 0 / .08); }
+.consenso[hidden]{ display:none; }
+.consenso p{ margin:0 var(--ag-space-6) var(--ag-space-5) 0; font-size:var(--ag-fs-small); color:var(--ag-body); }
+.consenso p a{ color:var(--ag-ink); }
+.consenso-azioni{ display:grid; grid-template-columns:1fr 1fr; gap:var(--ag-space-3); }
+.consenso-x{ position:absolute; top:8px; right:8px; width:36px; height:36px; background:none; border:0; cursor:pointer; }
+.consenso-x i{ position:absolute; left:10px; right:10px; top:17.5px; height:1.5px; background:var(--ag-ink); }
+.consenso-x i:first-child{ transform:rotate(45deg); } .consenso-x i:last-child{ transform:rotate(-45deg); }
+.consenso-x:focus-visible{ outline:2px solid var(--ag-rust); }
+@media (max-width:600px){ .consenso{ left:12px; right:12px; bottom:12px; max-width:none; } }
+/* Pagine legali */
+.legale{ padding-block:clamp(150px,16vw,240px) clamp(88px,10vw,160px); }
+.legale h1{ margin:0 0 var(--ag-space-8); font-size:clamp(2.4rem,5.2vw,5.6rem); line-height:.98; }
+.legale h2{ font-size:clamp(1.3rem,1.8vw,1.7rem); font-weight:400; letter-spacing:-.02em; margin:var(--ag-space-10) 0 var(--ag-space-3); }
+.legale p, .legale li{ color:var(--ag-body); max-width:68ch; }
+.legale table{ border-collapse:collapse; width:100%; max-width:68ch; font-size:var(--ag-fs-small); margin-top:var(--ag-space-4); }
+.legale th, .legale td{ text-align:left; padding:var(--ag-space-3) var(--ag-space-4) var(--ag-space-3) 0; border-bottom:1px solid var(--ag-border); vertical-align:top; }
+.legale th{ font-weight:500; }
+.legale .agg{ color:var(--ag-muted); font-size:var(--ag-fs-small); }
+.piede .basso button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+.legale button[data-consenso]{ font:inherit; color:var(--ag-ink); background:none; border:0; padding:0; text-decoration:underline; text-underline-offset:.15em; cursor:pointer; }
