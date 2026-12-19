@@ -67,6 +67,10 @@ html[data-lang="it"] .en, html[data-lang="en"] .it{ display:none !important; }
   .menu.aperto + .menu-pannello, .menu-pannello.aperto{ opacity:1; visibility:visible; transform:none; transition:opacity .3s var(--ag-ease), transform .3s var(--ag-ease); }
   html.menu-aperto, html.menu-aperto body{ overflow:hidden; }
 }
+@media (max-width:420px){
+  .menu .marca{ gap:10px; font-size:1.05rem; } .menu .marca svg{ width:36px; }
+  .voci{ gap:14px; } .menu-apri, .lingua button{ font-size:1.05rem !important; } .lingua{ gap:.45em; }
+}
 
 
 /* --- Apertura ----------------------------------------------------------- */
