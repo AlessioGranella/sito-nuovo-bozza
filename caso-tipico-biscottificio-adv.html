@@ -53,7 +53,21 @@ html[data-lang="it"] .en, html[data-lang="en"] .it{ display:none !important; }
 .lingua{ display:flex; gap:.6em; }
 .lingua button{ color:var(--ag-muted); }
 .lingua button[aria-pressed="true"]{ color:var(--ag-rust); }
-@media (max-width:900px){ .menu .g{ grid-template-columns:auto 1fr; } .voci{ justify-content:flex-end; } .voci a{ display:none; } }
+.menu-apri{ display:none; }
+.menu-pannello{ display:none; }
+@media (max-width:900px){
+  .menu .g{ grid-template-columns:auto 1fr; } .voci{ justify-content:flex-end; gap:var(--ag-space-6); } .voci > a{ display:none; }
+  .menu-apri{ display:inline-block; }
+  .menu-pannello{ display:flex; flex-direction:column; gap:var(--ag-space-4); position:fixed; inset:84px 0 0; z-index:49;
+    padding:var(--ag-space-10) var(--ag-gutter); background:var(--ag-paper);
+    opacity:0; visibility:hidden; transform:translateY(-12px); transition:opacity .3s var(--ag-ease), transform .3s var(--ag-ease), visibility 0s .3s; }
+  .menu-pannello a{ font-size:clamp(2.2rem,10vw,3.4rem); line-height:1.1; letter-spacing:-.04em; text-decoration:none; color:var(--ag-ink);
+    padding-block:var(--ag-space-2); border-bottom:1px solid var(--ag-border); }
+  .menu.aperto{ transform:none; background:var(--ag-paper); }
+  .menu.aperto + .menu-pannello, .menu-pannello.aperto{ opacity:1; visibility:visible; transform:none; transition:opacity .3s var(--ag-ease), transform .3s var(--ag-ease); }
+  html.menu-aperto, html.menu-aperto body{ overflow:hidden; }
+}
+
 
 /* --- Apertura ----------------------------------------------------------- */
 .apri{ padding-top:clamp(140px,17vw,250px); padding-bottom:clamp(40px,5vw,72px); }
@@ -249,6 +263,7 @@ html[data-lang="it"] .en, html[data-lang="en"] .it{ display:none !important; }
       <a href="index.html#servizi"><span class="it">servizi</span><span class="en">services</span></a>
       <a href="studio.html"><span class="it">studio</span><span class="en">studio</span></a>
       <a href="#contatti" data-vai><span class="it">contatti</span><span class="en">contact</span></a>
+      <button type="button" class="menu-apri" aria-expanded="false" aria-controls="pannello"><span class="it">menu</span><span class="en">menu</span></button>
       <div class="lingua" role="group" aria-label="Lingua">
         <button type="button" data-lingua="it" aria-pressed="true">it</button>
         <button type="button" data-lingua="en" aria-pressed="false">en</button>
@@ -420,6 +435,35 @@ if (!fermo && window.gsap && window.ScrollTrigger) {
   addEventListener('load', () => ScrollTrigger.refresh());
 }
 }
+</script>
+<script>
+/* Menu per telefono: copia le voci della barra in un pannello e lo apre/chiude */
+(() => {
+  const menu = document.getElementById('menu'), bott = menu && menu.querySelector('.menu-apri');
+  if (!bott) return;
+  const pan = document.createElement('nav');
+  pan.className = 'menu-pannello'; pan.id = 'pannello'; pan.setAttribute('aria-label', 'Menu');
+  menu.querySelectorAll('.voci > a').forEach(a => { const c = a.cloneNode(true); pan.appendChild(c); });
+  menu.after(pan);
+  const etich = bott.querySelectorAll('span');
+  const imposta = aperto => {
+    menu.classList.toggle('aperto', aperto); pan.classList.toggle('aperto', aperto);
+    document.documentElement.classList.toggle('menu-aperto', aperto);
+    bott.setAttribute('aria-expanded', aperto);
+    etich[0].textContent = aperto ? 'chiudi' : 'menu'; etich[1].textContent = aperto ? 'close' : 'menu';
+  };
+  bott.addEventListener('click', () => imposta(!menu.classList.contains('aperto')));
+  pan.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
+    const h = a.getAttribute('href') || '';
+    imposta(false);
+    if (h.startsWith('#')) {  // ancora nella stessa pagina: scorre dopo aver chiuso il pannello
+      e.preventDefault(); e.stopImmediatePropagation();
+      const t = document.querySelector(h); if (t) setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+  }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') imposta(false); });
+  matchMedia('(min-width:901px)').addEventListener('change', m => { if (m.matches) imposta(false); });
+})();
 </script>
 
 <script>
